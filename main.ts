@@ -33,6 +33,11 @@ const shotNames = existsSync(join(here, 'screenshots'))
 if (shotNames.length === 0) {
   throw new Error('screenshots/ holds no image: the first by name is the cover');
 }
+for (const name of shotNames) {
+  if (!/\.(png|jpe?g)$/i.test(name)) {
+    throw new Error(`screenshots/${name} is not a PNG or JPEG image`);
+  }
+}
 cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 console.log(`Copied ${readdirSync(gameDir).length} game entries and ${shotNames.length} screenshots.`);
 
