@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eaf7e6;color:#17301c}
+.garden{max-width:760px;margin:0 auto;padding:28px 18px 40px}
+header{text-align:center}
+h1{font-size:42px;margin:8px 0 4px}
+.tagline{color:#4a6b4d;margin:0 0 18px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:10px 0 18px}
+.tabs button{border:2px solid #2e7d32;background:#fff;color:#2e7d32;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+.tabs button.active{background:#2e7d32;color:#fff}
+.panel{background:#fff;border:1px solid #cfe8c8;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(20,60,20,.08)}
+.hidden{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stats div{background:#f1f8ef;border-radius:12px;padding:10px;text-align:center}
+.stats span{display:block;font-size:12px;color:#6b8a6e;text-transform:uppercase;letter-spacing:.06em}
+.stats strong{font-size:24px}
+.letters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.letters span{width:52px;height:52px;display:grid;place-items:center;background:#fff8c9;border:2px solid #e6c200;border-radius:12px;font-size:28px;font-weight:800}
+.hint{color:#5a735c;text-align:center}
+form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+input{padding:12px 14px;border:2px solid #9ec89a;border-radius:10px;font-size:18px;min-width:210px;text-transform:uppercase}
+button{padding:12px 16px;border:0;border-radius:10px;background:#2e7d32;color:#fff;font-weight:700;cursor:pointer}
+button[type=button]{background:#e8f2e7;color:#2e5d31}
+.message{text-align:center;min-height:24px;font-weight:600}
+.found{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.found li{background:#e8f5e9;border:1px solid #bfe3bd;padding:6px 10px;border-radius:999px}
+.flowers{text-align:center;font-size:28px;min-height:36px}
+.ladder-current{text-align:center;font-size:20px}
+footer{text-align:center;color:#6b8a6e;font-size:13px;margin-top:16px}
+@media(max-width:560px){h1{font-size:32px}.stats{grid-template-columns:repeat(2,1fr)}}

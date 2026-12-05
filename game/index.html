@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Garden — a 90-second anagram game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="garden">
+  <header>
+    <h1>Word Garden</h1>
+    <p class="tagline">Make as many words as you can from seven letters in 90 seconds, then climb a word ladder one letter at a time.</p>
+    <div class="tabs">
+      <button id="tab-anagram" class="active">Anagram Garden</button>
+      <button id="tab-ladder">Word Ladder</button>
+    </div>
+  </header>
+  <section id="panel-anagram" class="panel">
+    <div class="stats">
+      <div><span>Time</span><strong id="time">90</strong></div>
+      <div><span>Score</span><strong id="score">0</strong></div>
+      <div><span>Words</span><strong id="count">0</strong></div>
+      <div><span>Combo</span><strong id="combo">x1</strong></div>
+    </div>
+    <div id="letters" class="letters" aria-label="Your seven letters"></div>
+    <p class="hint">Type a word using only these letters. Longer words bloom bigger flowers.</p>
+    <form id="word-form">
+      <input id="word-input" autocomplete="off" maxlength="7" placeholder="type a word..." aria-label="Type a word">
+      <button type="submit">Plant it</button>
+      <button type="button" id="shuffle">Shuffle</button>
+      <button type="button" id="new-game">New letters</button>
+    </form>
+    <p id="message" class="message" role="status">Ready? Press Plant it to start the clock.</p>
+    <ul id="found" class="found"></ul>
+    <div id="flowers" class="flowers" aria-hidden="true"></div>
+  </section>
+  <section id="panel-ladder" class="panel hidden">
+    <div class="stats">
+      <div><span>From</span><strong>CAT</strong></div>
+      <div><span>To</span><strong>DOG</strong></div>
+      <div><span>Steps</span><strong id="ladder-steps">0</strong></div>
+    </div>
+    <p class="hint">Change exactly one letter at a time. Every step must be a real word.</p>
+    <p class="ladder-current">Now: <strong id="ladder-current">CAT</strong></p>
+    <form id="ladder-form">
+      <input id="ladder-input" autocomplete="off" maxlength="3" placeholder="e.g. COT" aria-label="Next ladder word">
+      <button type="submit">Climb</button>
+      <button type="button" id="ladder-reset">Restart</button>
+    </form>
+    <p id="ladder-message" class="message" role="status">CAT to COT to DOT to DOG. Can you do it in 3 steps?</p>
+    <ol id="ladder-path" class="found"><li>CAT</li></ol>
+  </section>
+  <footer>
+    <p>Offline - No account - No ads - Words checked against a built-in list of common English words.</p>
+  </footer>
+</main>
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
