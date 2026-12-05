@@ -32,7 +32,16 @@ function startTimer() {
     $("time").textContent = timeLeft;
     if (timeLeft <= 0) {
       clearInterval(timer);
-      $("message").textContent = `Time! You found ${found.size} words and scored ${score}. Press New letters to play again.`;
+      // Remember the best score on this device, so a return visit has a target.
+      let best = 0;
+      try { best = Number(localStorage.getItem("word-garden-best") || 0); } catch (e) { best = 0; }
+      if (score > best) {
+        best = score;
+        try { localStorage.setItem("word-garden-best", String(best)); } catch (e) {}
+        $("message").textContent = `Time! New best: ${score} points with ${found.size} words. Press New letters to play again.`;
+      } else {
+        $("message").textContent = `Time! You found ${found.size} words and scored ${score} (best ${best}). Press New letters to play again.`;
+      }
       $("word-input").disabled = true;
     }
   }, 1000);
